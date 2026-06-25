@@ -1,0 +1,499 @@
+/* Grundkontext & Farben (Maskuline Pastelltöne) */
+:root {
+    --bg-cream: #f4f1ea;       /* Cremiges Sand-Beige */
+    --bg-card: #e6e1d6;        /* Dunkleres Creme für Karten/Buttons */
+    --accent-sage: #8a9a86;    /* Maskulines Salbeigrün */
+    --accent-dark: #6b7767;    /* Dunkleres Salbeigrün */
+    --text-dark: #3a3f3a;      /* Dunkles Anthrazit für guten Kontrast */
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Drei-Linien-Menü */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: var(--bg-card);
+    position: relative;
+    width: 100%; 
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+/* Das Drei-Linien-Symbol */
+/* Der Button als Behälter */
+.nav-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+}
+
+/* Die drei einzelnen Striche */
+.nav-button span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #333; /* Deine Wunschfarbe */
+    border-radius: 3px;
+    transition: all 0.3s ease-in-out; /* Macht die Bewegung flüssig */
+}
+
+/* Animation wenn das Menü offen ist (Checkbox ist aktiv) */
+.nav-toggle:checked + .nav-button span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+.nav-toggle:checked + .nav-button span:nth-child(2) {
+    opacity: 0; /* Der mittlere Strich unsichtbar */
+}
+
+.nav-toggle:checked + .nav-button span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+/* Menü-Liste (wird ausgefahren) */
+.nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--bg-card);
+    width: 250px;
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    border-bottom-left-radius: 8px;
+}
+
+.nav-menu li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-menu li a:hover {
+    background-color: var(--accent-sage);
+    color: var(--white);
+}
+
+/* Zeige Menü wenn Checkbox aktiv ist */
+.nav-toggle:checked ~ .nav-menu {
+    display: flex;
+}
+
+/* Hauptinhalt & Seitenwechsel */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+    opacity: 0.8;
+}
+
+/* Button Layout (Grid für die 4 Buttons) */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.main-btn {
+    background-color: var(--accent-sage);
+    color: var(--white);
+    border: none;
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.main-btn:hover {
+    background-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* Fußzeile zentriert unten */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--bg-cream);
+}
+
+.footer-link {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.footer-link:hover {
+    opacity: 1;
+}
+
+/* Animation für weichen Seitenwechsel */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Für Mobilgeräte Anpassung der Buttons */
+@media (max-width: 500px) {
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* --- COOKIE BANNER STYLE --- */
+.cookie-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    max-width: 350px;
+    background-color: var(--bg-card);
+    color: var(--text-dark);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+    font-size: 14px;
+    line-height: 1.5;
+    animation: fadeIn 0.5s ease;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.cookie-text a {
+    color: var(--accent-dark);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* Container für beide Buttons */
+.cookie-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Gemeinsamer Style für beide Buttons */
+.cookie-btn {
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+/* Einverstanden-Button (Salbeigrün) */
+.cookie-btn.accept {
+    background-color: var(--accent-sage);
+    color: var(--white);
+}
+
+.cookie-btn.accept:hover {
+    background-color: var(--accent-dark);
+}
+
+/* Ablehnen-Button (Dezent & transparent) */
+.cookie-btn.deny {
+    background-color: transparent;
+    color: var(--text-dark);
+    opacity: 0.6;
+}
+
+.cookie-btn.deny:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.cookie-banner.hidden {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .cookie-banner {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+}
+.video-container {
+    max-width: 800px; /* Breite des Videos */
+    margin: 20px auto; /* Zentriert das Video auf der Seite */
+    padding: 0 10px; 
+}
+
+.video-container video {
+    width: 100%;
+    height: 250px; /* HIER stellst du deine Wunsch-Höhe in Pixeln ein */
+    object-fit: cover; /* Verhindert, dass das Video verzerrt oder gequetscht wird */
+    border-radius: 8px; /* Schöne abgerundete Ecken */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sanfter Schatten */
+}
+/* --- LOKALES SCHACHBRETT STYLES --- */
+.chess-board-local {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    /* ÄNDERUNG: Zeilen richten sich nach der Breite der Spalten */
+    grid-template-rows: repeat(8, 1fr); 
+    width: 100%;
+    /* ÄNDERUNG: Perfekt für kleine Bildschirme (90% der Breite) bis maximal 480px */
+    width: 90vw;
+    max-width: 480px;
+    margin: 20px auto;
+    border: 4px solid #333;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    aspect-ratio: 1 / 1;
+    /* FIX: Verhindert, dass Ränder das Layout verzerren */
+    box-sizing: border-box; 
+}
+
+.chess-square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* KORREKTUR: Dynamische Schriftgröße passt sich der Brettgröße an */
+    font-size: 8vw; 
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+    /* FIX: Verhindert jegliche Text-Verzerrung */
+    overflow: hidden; 
+}
+
+/* Medien-Abfrage für größere Bildschirme */
+@media (min-width: 530px) {
+    .chess-board-local {
+        width: 100%; /* Nutzt ab hier die max-width von 480px */
+    }
+    .chess-square {
+        font-size: 2.5rem; /* Fixer Wert, sobald das Brett ausgewachsen ist */
+    }
+}
+
+/* Schachbrett-Farben */
+.chess-square.light { background-color: #f0d9b5; color: #b58863; }
+.chess-square.dark { background-color: #b58863; color: #f0d9b5; }
+
+/* Markierung für ausgewählte Figuren */
+.chess-square.selected { background-color: rgba(228, 238, 235, 0.5) !important; }
+
+.game-controls {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Container für die Social Buttons */
+.social-footer-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Zentriert die Buttons horizontal */
+    gap: 12px;               /* Abstand zwischen den beiden Logos */
+    margin-top: 10px;        /* Erzeugt Abstand nach oben zu den Text-Links */
+    padding-bottom: 15px;    /* Optional: Abstand zum ganz unteren Bildschirmrand */
+}
+
+/* Styling für die einzelnen Buttons */
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Größe der lokalen Bilddateien */
+.social-btn img {
+    width: 28px;  
+    height: 28px;
+    object-fit: contain;
+}
+
+/* Dezenter Animationseffekt beim Drüberfahren */
+.social-btn:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+/* Bildergalerie CSS */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover; /* Verhindert das Verzerren der Bilder */
+    display: block;
+}
+/* --- Lightbox CSS --- */
+
+/* Versteckt das Overlay standardmäßig */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(58, 63, 58, 0.9); /* Nutzt dein dunkles Anthrazit mit Transparenz */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Wird aktiv, wenn das Bild verlinkt wird */
+.lightbox:target {
+    display: flex;
+}
+
+/* Das große Bild */
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Schließen-Button (X) */
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--bg-cream);
+    font-size: 3rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+/* --- Lightbox CSS --- */
+.lightbox {
+    display: none; /* Standardmäßig unsichtbar */
+    position: fixed;
+    z-index: 9999; /* Sehr hoch, damit es über allem liegt */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(58, 63, 58, 0.95); /* Dunkles Anthrazit */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Wird aktiv, wenn JavaScript die Klasse hinzufügt */
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: var(--bg-cream);
+    font-size: 3.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    user-select: none;
+}
+
+.lightbox .close:hover {
+    color: var(--accent-sage);
+}

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bernbern.at</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS für das dezente, angepasste Cookie-Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            max-width: 350px;
+            background-color: var(--bg-card);
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeIn 0.5s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .cookie-text a {
+            color: var(--accent-dark);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        .cookie-btn {
+            background-color: var(--accent-sage);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            align-self: flex-end;
+            transition: background-color 0.2s;
+        }
+        .cookie-btn:hover {
+            background-color: var(--accent-dark);
+        }
+        /* Versteckt das Banner */
+        .cookie-banner.hidden {
+            display: none;
+        }
+        /* Mobil-Anpassung für das Banner */
+        @media (max-width: 500px) {
+            .cookie-banner {
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header mit Drei-Linien-Menü (Hamburger) und Social Media Buttons -->
+<header>
+    <div class="logo-area">
+        <div class="logo" onclick="showPage('home')" style="cursor: pointer;">Bernhard's</div>
+
+    </div>
+    
+    <nav>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <ul class="nav-menu">
+            <li><a href="#" onclick="showPage('home')">Startseite</a></li>
+            <li><a href="#" onclick="showPage('cv')">Lebenslauf</a></li>
+            <li><a href="#" onclick="showPage('hobbies')">Hobbies</a></li>
+            <li><a href="#" onclick="showPage('fotos')">Fotos</a></li>
+            <li><a href="#" onclick="showPage('schach')">Schach</a></li>
+            <li><a href="https://paypal.me/BSteinhauser176" target="_blank">Schenkung (Privat)</a></li>
+        </ul>
+    </nav>
+</header>
+    <!-- VIDEO -->
+        <div class="video-container">
+            <video autoplay loop muted playsinline>
+                <source src="video.mp4" type="video/mp4">
+                Ihr Browser unterstützt dieses Video leider nicht.
+            </video>
+        </div>
+        
+    <!-- Hauptinhalt -->
+    <main>
+        <!-- STARTSEITE -->
+        <section id="home" class="page active">
+            <h1>Willkommen auf meiner Website</h1>
+            <p>Wähle einen Bereich aus, um mehr zu erfahren:</p>
+            <div class="button-grid">
+                <button class="main-btn" onclick="showPage('cv')">Lebenslauf</button>
+                <button class="main-btn" onclick="showPage('hobbies')">Hobbies</button>
+                <button class="main-btn" onclick="showPage('fotos')">Fotos</button>
+                <button class="main-btn" onclick="showPage('schach')">Schach</button>
+                <button class="main-btn" onclick="window.open('https://paypal.me/BSteinhauser176', '_blank')">Schenkung (privat)</button>
+
+            </div>
+        </section>
+
+        <!-- LEBENSLAUF SEITE -->
+        <section id="cv" class="page">
+            <h1>Mein Lebenslauf</h1>
+            <p>geboren am 11.1.1989</p>
+        </section>
+
+        <!-- HOBBYS SEITE -->
+        <section id="hobbies" class="page">
+            <h1>Meine Hobbies</h1>
+            <p>Tennis
+                <br>Radfahren
+                <br>Surfen
+                <br>Musik
+            </p>
+        </section>
+
+        <!-- FOTOS SEITE -->
+<section id="fotos" class="page">
+    <h1>Meine Fotos</h1>
+    <p>Klicke auf ein Bild, um es zu vergrößern.</p>
+    
+    <!-- Bildergalerie -->
+    <div class="gallery-grid">
+        <div class="gallery-item"><img src="alex.jpg" alt="Bild 1"></div>
+        <div class="gallery-item"><img src="sabi.jpg" alt="Bild 2"></div>
+        <div class="gallery-item"><img src="berni.jpg" alt="Bild 3"></div>
+        <div class="gallery-item"><img src="moritz.jpg" alt="Bild 4"></div>
+    </div>
+
+    <!-- Ein einziges, dynamisches Lightbox-Overlay -->
+    <div id="lightboxOverlay" class="lightbox">
+        <span class="close">&times;</span>
+        <img id="lightboxImg" src="" alt="Großansicht">
+    </div>
+</section>
+
+                <!-- SCHACH SEITE  -->
+        <section id="schach" class="page">
+            <h1>Schach gegen mich</h1>
+            <p style="text-align: center; margin-bottom: 15px;">fordere mich zu einer Partie heraus!</p>
+            
+            <div class="game-controls">
+                <button onclick="initLocalGame()" class="main-btn">Neues Spiel</button>
+                <div id="game-status" style="margin-top: 10px; font-weight: bold; text-align: center; color: #c5d4e6;">Du bist am Zug (Weiß)</div>
+            </div>
+
+            <!-- Das HTML-Schachbrett-Raster -->
+            <div class="chess-board-local" id="local-board"></div>
+        </section>       
+</section>
+
+    </main> 
+
+    <!-- IMPRESSUM SEITE -->
+    <section id="impressum" class="page">
+        <h1>Impressum</h1>
+        <div class="impressum-daten" style="text-align: center; line-height: 1.8; margin-top: 20px;">
+            <p><strong>Angaben gemäß § 5 TMG / § 25 Mediengesetz:</strong></p>
+            <p>Bernhard Steinhauser</p>
+            <p>5020 Salzburg</p>
+            
+            <p style="margin-top: 20px;"><strong>Kontakt:</strong></p>
+            <p>E-Mail: Bernhard.Steinhauser@gmx.at</p>
+            <p>Telefon: 0650 989 0 111</p>
+        </div>
+    </section>
+
+    <!-- DATENSCHUTZ SEITE -->
+    <section id="datenschutz" class="page">
+        <h1>Datenschutzerklärung</h1>
+        <div class="datenschutz-daten" style="max-width: 800px; margin: 20px auto; line-height: 1.6; text-align: left;">
+            <p><strong>1. Datenschutz auf einen Blick</strong></p>
+            <p>Diese Datenschutzerklärung klärt dich über die Art, den Umfang und Zweck der Verarbeitung von personenbezogenen Daten auf dieser Website auf. Die rechtlichen Grundlagen stammen aus der DSGVO und dem österreichischen Datenschutzgesetz (DSG).</p>
+            
+            <p style="margin-top: 15px;"><strong>2. Verantwortlicher für die Datenverarbeitung</strong></p>
+            <p>Bernhard Steinhauser<br>
+            5020 Salzburg<br>
+            E-Mail: Bernhard.Steinhauser@gmx.at</p>
+
+            <p style="margin-top: 15px;"><strong>3. Erhebung von Daten (Server-Log-Files)</strong></p>
+            <p>Der Webspace-Provider dieser Website erhebt automatisch Daten über Zugriffe auf die Seite (sogenannte Serverlogfiles). Dazu gehören: Name der abgerufenen Webseite, IP-Adresse, Datum und Uhrzeit des Abrufs, Browsertyp und das Betriebssystem des Nutzers. Diese Daten dienen nur statistischen Auswertungen und zur Sicherheit des Servers.</p>
+
+            <p style="margin-top: 15px;"><strong>4. Cookies</strong></p>
+            <p>Diese Website verwendet Cookies. Das sind kleine Textdateien, die dein Webbrowser auf deinem Endgerät speichert. Sie helfen uns dabei, unsere Website nutzerfreundlicher zu machen. Einige Cookies bleiben auf deinem Endgerät gespeichert, bis du diese löschst. Sie ermöglichen es uns, deinen Browser beim nächsten Besuch wiederzuerkennen.</p>
+            <p>Wenn du das nicht möchtest, kannst du deinen Browser so einrichten, dass er dich über das Setzen von Cookies informiert und du dies nur im Einzelfall erlaubst. Bei der Deaktivierung von Cookies kann die Funktionalität unserer Website eingeschränkt sein.</p>
+
+            <p style="margin-top: 15px;"><strong>5. Deine Rechte</strong></p>
+            <p>Dir stehen bezüglich deiner bei uns gespeicherten Daten grundsätzlich die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerruf und Widerspruch zu. Wenn du glaubst, dass die Verarbeitung deiner Daten gegen das Datenschutzrecht verstößt, kannst du dich bei der österreichischen Datenschutzbehörde (DSB) beschweren.</p>
+        </div>
+    </section>
+
+    <!-- COOKIE BANNER ELEMENT -->
+    <div id="cookie-banner" class="cookie-banner hidden">
+        <div class="cookie-text">
+            Diese Website verwendet Cookies für ein besseres Web-Erlebnis. Details findest du in der 
+            <a href="#" onclick="showPage('datenschutz'); return false;">Datenschutzerklärung</a>.
+        </div>
+        <div class="cookie-buttons">
+            <button class="cookie-btn deny" onclick="denyCookies()">Ablehnen</button>
+            <button class="cookie-btn accept" onclick="acceptCookies()">Einverstanden</button>
+        </div>
+    </div>
+
+
+    <!-- Fußzeile mit Impressum und Datenschutz -->
+    <footer>
+        <div class="footer-links" style="text-align: center; padding: 15px;">
+            <a href="#" class="footer-link" onclick="showPage('impressum')" style="margin: 0 10px; text-decoration: none; color: inherit;">Impressum</a> | 
+            <a href="#" class="footer-link" onclick="showPage('datenschutz')" style="margin: 0 10px; text-decoration: none; color: inherit;">Datenschutz</a>
+        </div>
+         <!-- Neue Social Media Buttons -->
+        <div class="social-footer-buttons">
+            <a href="https://www.instagram.com/b_e.r_n.i" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <img src="instagram.png" alt="instagram">
+            </a>
+            <a href="https://www.youtube.com/@BSteinhauser89" target="_blank" rel="noopener noreferrer" class="social-btn">
+                <img src="youtube.png" alt="youtube">
+            </a>
+        </div>
+    </footer>
+
+     <!-- JavaScript für den Seitenwechsel und Cookies -->
+    <script>
+        function showPage(pageId) {
+            // Alle Seiten verstecken
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Gewünschte Seite anzeigen
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.scrollIntoView({ behavior: 'smooth' });
+                targetPage.classList.add('active');
+            }
+
+            // Hamburger Menü nach Klick wieder schließen
+            const navToggle = document.getElementById('nav-toggle');
+            if (navToggle) {
+                navToggle.checked = false;
+            }
+        }
+        
+   // --- LOKALE SCHACH LOGIK Teil 1: Setup & Basis-Validierung ---
+        let boardState = [];
+        let selectedSquare = null;
+        let currentTurn = 'white'; // Kontrolliert, wer am Zug ist
+        const initialPieces = [
+            ['♜','♞','♝','♛','♚','♝','♞','♜'],
+            ['♟','♟','♟','♟','♟','♟','♟','♟'],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['','','','','','','',''],
+            ['♙','♙','♙','♙','♙','♙','♙','♙'],
+            ['♖','♘','♗','♕','♔','♗','♘','♖']
+        ];
+
+        function initLocalGame() {
+            boardState = JSON.parse(JSON.stringify(initialPieces));
+            selectedSquare = null;
+            currentTurn = 'white';
+            document.getElementById('game-status').innerText = "Du bist am Zug (Weiß)";
+            renderBoard();
+        }
+
+        function renderBoard() {
+            const boardElement = document.getElementById('local-board');
+            if (!boardElement) return;
+            boardElement.innerHTML = '';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const square = document.createElement('div');
+                    const isLight = (r + c) % 2 === 0;
+                    square.className = `chess-square ${isLight ? 'light' : 'dark'}`;
+                    square.dataset.row = r;
+                    square.dataset.col = c;
+                    square.innerText = boardState[r][c];
+
+                    if (selectedSquare && selectedSquare.row === r && selectedSquare.col === c) {
+                        square.classList.add('selected');
+                    }
+
+                    square.onclick = handleSquareClick;
+                    boardElement.appendChild(square);
+                }
+            }
+        }
+
+        // Hilfsfunktion: Bestimmt die Farbe einer Figur anhand des Arrays
+        function getPieceColor(piece) {
+            if (!piece) return null;
+            return ['♙','♖','♘','♗','♕','♔'].includes(piece) ? 'white' : 'black';
+        }
+
+        // Reine geometrische Bewegungskontrolle (auf einem beliebigen Board-Zustand)
+        function isValidMoveBasic(fromR, fromC, toR, toC, board) {
+            const piece = board[fromR][fromC];
+            const target = board[toR][toC];
+            
+            if (fromR === toR && fromC === toC) return false;
+            
+            const color = getPieceColor(piece);
+            const targetColor = getPieceColor(target);
+            if (targetColor === color) return false; 
+
+            const dRow = toR - fromR;
+            const dCol = toC - fromC;
+            const absRow = Math.abs(dRow);
+            const absCol = Math.abs(dCol);
+
+            const isPathClear = () => {
+                const stepR = dRow === 0 ? 0 : dRow / absRow;
+                const stepC = dCol === 0 ? 0 : dCol / absCol;
+                let r = fromR + stepR;
+                let c = fromC + stepC;
+                while (r !== toR || c !== toC) {
+                    if (board[r][c] !== '') return false;
+                    r += stepR; c += stepC;
+                }
+                return true;
+            };
+
+            switch (piece) {
+                                case '♙': // Weißer Bauer
+                    if (dCol === 0 && dRow === -1 && target === '') return true; 
+                    // KORREKTUR: Prüft jetzt exakt das Feld direkt vor dem Bauern (Reihe 5)
+                    if (dCol === 0 && fromR === 6 && dRow === -2 && board[5][fromC] === '' && target === '') return true; 
+                    if (absCol === 1 && dRow === -1 && target !== '') return true; 
+                    return false;
+                case '♟': // Schwarzer Bauer
+                    if (dCol === 0 && dRow === 1 && target === '') return true;
+                    // KORREKTUR: Prüft jetzt exakt das Feld direkt vor dem Bauern (Reihe 2)
+                    if (dCol === 0 && fromR === 1 && dRow === 2 && board[2][fromC] === '' && target === '') return true;
+                    if (absCol === 1 && dRow === 1 && target !== '') return true;
+                    return false;
+
+                case '♖': case '♜':
+                    return (fromR === toR || fromC === toC) && isPathClear();
+                case '♗': case '♝':
+                    return (absRow === absCol) && isPathClear();
+                case '♕': case '♛':
+                    return (fromR === toR || fromC === toC || absRow === absCol) && isPathClear();
+                case '♔': case '♚':
+                    return absRow <= 1 && absCol <= 1;
+                case '♘': case '♞':
+                    return (absRow === 2 && absCol === 1) || (absRow === 1 && absCol === 2);
+            }
+            return false;
+        }
+
+        // Sucht die Position des Königs
+        function findKing(color, board) {
+            const kingChar = (color === 'white') ? '♔' : '♚';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (board[r][c] === kingChar) return { row: r, col: c };
+                }
+            }
+            return null;
+        }
+
+        // Prüft, ob der König einer bestimmten Farbe angegriffen wird (Schach)
+        function isKingInCheck(color, board) {
+            const kingPos = findKing(color, board);
+            if (!kingPos) return false;
+            const enemyColor = (color === 'white') ? 'black' : 'white';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (getPieceColor(board[r][c]) === enemyColor) {
+                        if (isValidMoveBasic(r, c, kingPos.row, kingPos.col, board)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        // Simuliert einen Zug und schaut, ob der eigene König danach im Schach steht
+        function isLegalMove(fromR, fromC, toR, toC, board) {
+            if (!isValidMoveBasic(fromR, fromC, toR, toC, board)) return false;
+
+            // Virtuelle Kopie des Spielfelds erstellen
+            let tempBoard = JSON.parse(JSON.stringify(board));
+            const color = getPieceColor(tempBoard[fromR][fromC]);
+            
+            // Zug simulieren
+            tempBoard[toR][toC] = tempBoard[fromR][fromC];
+            tempBoard[fromR][fromC] = '';
+
+            // Wenn der eigene König danach im Schach steht, ist der Zug verboten!
+            return !isKingInCheck(color, tempBoard);
+        }
+
+        // Generiert alle funktionierenden Züge für eine Farbe
+        function generateLegalMoves(color, board) {
+            let moves = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (getPieceColor(board[r][c]) === color) {
+                        for (let tr = 0; tr < 8; tr++) {
+                            for (let tc = 0; tc < 8; tc++) {
+                                if (isLegalMove(r, c, tr, tc, board)) {
+                                    moves.push({ fromR: r, fromC: c, toR: tr, toC: tc, piece: board[r][c] });
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return moves;
+        }
+
+        // Spieler-Zugausführung mit Matt/Schach-Prüfung am Ende
+        function handleSquareClick(e) {
+            if (currentTurn !== 'white') return; 
+
+            const r = parseInt(e.currentTarget.dataset.row);
+            const c = parseInt(e.currentTarget.dataset.col);
+            const piece = boardState[r][c];
+
+            if (piece && getPieceColor(piece) === 'white') {
+                selectedSquare = { row: r, col: c };
+                renderBoard();
+                return;
+            }
+
+            if (selectedSquare) {
+                if (isLegalMove(selectedSquare.row, selectedSquare.col, r, c, boardState)) {
+                    boardState[r][c] = boardState[selectedSquare.row][selectedSquare.col];
+                    boardState[selectedSquare.row][selectedSquare.col] = '';
+                    selectedSquare = null;
+                    renderBoard();
+
+                    // Prüfen, was mit Schwarz passiert
+                    const blackMoves = generateLegalMoves('black', boardState);
+                    if (blackMoves.length === 0) {
+                        if (isKingInCheck('black', boardState)) {
+                            document.getElementById('game-status').innerText = "Schachmatt! Du hast gewonnen!";
+                        } else {
+                            document.getElementById('game-status').innerText = "Remis durch Patt!";
+                        }
+                        currentTurn = null;
+                        return;
+                    }
+
+                    currentTurn = 'black';
+                    if (isKingInCheck('black', boardState)) {
+                        document.getElementById('game-status').innerText = "Schach! Computer überlegt...";
+                    } else {
+                        document.getElementById('game-status').innerText = "Computer überlegt...";
+                    }
+                    
+                    setTimeout(computerMove, 600);
+                } else {
+                    selectedSquare = null;
+                    renderBoard();
+                }
+            }
+        }
+
+        // KI führt nur noch absolut regelkonforme Züge aus
+        function computerMove() {
+            const legalMoves = generateLegalMoves('black', boardState);
+
+            if (legalMoves.length === 0) {
+                if (isKingInCheck('black', boardState)) {
+                    document.getElementById('game-status').innerText = "Schachmatt! Du hast gewonnen! 🎉";
+                } else {
+                    document.getElementById('game-status').innerText = "Remis durch Patt!";
+                }
+                currentTurn = null;
+                return;
+            }
+
+            // KI-Logik: Schlagzüge heraussuchen
+            let capturingMoves = legalMoves.filter(move => boardState[move.toR][move.toC] !== '');
+            let finalMove = null;
+
+            if (capturingMoves.length > 0) {
+                finalMove = capturingMoves[Math.floor(Math.random() * capturingMoves.length)];
+            } else {
+                finalMove = legalMoves[Math.floor(Math.random() * legalMoves.length)];
+            }
+
+            // Zug ausführen
+            boardState[finalMove.toR][finalMove.toC] = finalMove.piece;
+            boardState[finalMove.fromR][finalMove.fromC] = '';
+            renderBoard();
+
+            // Prüfen, was mit Weiß passiert
+            const whiteMoves = generateLegalMoves('white', boardState);
+            if (whiteMoves.length === 0) {
+                if (isKingInCheck('white', boardState)) {
+                    document.getElementById('game-status').innerText = "Schachmatt! Der Computer gewinnt. 🤖";
+                } else {
+                    document.getElementById('game-status').innerText = "Remis durch Patt!";
+                }
+                currentTurn = null;
+                return;
+            }
+
+            currentTurn = 'white';
+            if (isKingInCheck('white', boardState)) {
+                document.getElementById('game-status').innerText = "Schach! Du bist am Zug (Weiß)";
+            } else {
+                document.getElementById('game-status').innerText = "Du bist am Zug (Weiß)";
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLocalGame();
+        });
+
+
+        // --- COOKIE LOGIK ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Prüft, ob überhaupt schon eine Entscheidung (egal ob true oder false) getroffen wurde
+            const cookieChoice = localStorage.getItem('cookieChoice');
+            if (!cookieChoice) {
+                document.getElementById('cookie-banner').classList.remove('hidden');
+            }
+        });
+                // --- COOKIE LOGIK ---
+        window.addEventListener('DOMContentLoaded', () => {
+            const cookieChoice = localStorage.getItem('cookieChoice');
+            if (!cookieChoice) {
+                document.getElementById('cookie-banner').classList.remove('hidden');
+            }
+        });
+
+        // ============================================================
+        // HIER DIESE NEUEN FUNKTIONEN EINFÜGEN:
+        // ============================================================
+        function acceptCookies() {
+            localStorage.setItem('cookieChoice', 'accepted');
+            document.getElementById('cookie-banner').classList.add('hidden');
+        }
+
+        function denyCookies() {
+            localStorage.setItem('cookieChoice', 'denied');
+            document.getElementById('cookie-banner').classList.add('hidden');
+        }
+        document.addEventListener("DOMContentLoaded", () => {
+    const galleryImages = document.querySelectorAll(".gallery-item img");
+    const lightbox = document.getElementById("lightboxOverlay");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const closeBtn = document.querySelector(".lightbox .close");
+
+    // Öffnen beim Klick auf ein Bild
+    galleryImages.forEach(img => {
+        img.addEventListener("click", () => {
+            lightboxImg.src = img.src; // Kopiert den Bildpfad
+            lightboxImg.alt = img.alt; // Kopiert den Alternativtext
+            lightbox.classList.add("active"); // Zeigt die Lightbox
+        });
+    });
+
+    // Schließen beim Klick auf das 'X'
+    closeBtn.addEventListener("click", () => {
+        lightbox.classList.remove("active");
+    });
+
+    // Schließen beim Klick irgendwo in den dunklen Hintergrund
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+            lightbox.classList.remove("active");
+        }
+    });
+});     
+    </script>
+
+</body>
+</html>
